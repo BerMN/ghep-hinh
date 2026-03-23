@@ -317,8 +317,7 @@
      </div>
      <h1 id="gameTitle" class="game-title-font text-4xl md:text-5xl font-extrabold mb-3" style="background: linear-gradient(135deg, var(--primary-color), #fbbf24, var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Ghép Hình Thông Minh</h1>
      <p class="text-lg opacity-80 mb-8">Vừa chơi vừa học – Ghép tranh bằng trí tuệ! 🧩</p><!-- Topic Selection -->
-     <h2 class="text-xl font-bold mb-4 opacity-90">🧠 Chọn chủ đề</h2>
-     <div class="grid grid-cols-2 gap-3 mb-6 max-w-sm mx-auto" id="topicGrid"><!-- Topics rendered by JS -->
+     <div class="grid gap-3 mb-6 max-w-sm mx-auto" id="topicGrid"><!-- Topics rendered by JS -->
      </div><!-- Difficulty -->
      <h2 class="text-xl font-bold mb-4 opacity-90">🎚️ Độ khó</h2>
      <div class="flex gap-3 justify-center mb-8" id="difficultyBtns"><!-- Rendered by JS -->
@@ -492,10 +491,7 @@ if (window.elementSdk) {
 
 // ============ GAME DATA ============
 const topics = [
-  { id: 'math', emoji: '🔢', name: 'Toán', color: '#f59e0b' },
-  { id: 'vietnamese', emoji: '📝', name: 'Tiếng Việt', color: '#22c55e' },
-  { id: 'science', emoji: '🔬', name: 'Khoa học', color: '#3b82f6' },
-  { id: 'english', emoji: '🌎', name: 'Tiếng Anh', color: '#ec4899' }
+  { id: 'math', emoji: '🔢', name: 'Toán', color: '#f59e0b' }
 ];
 
 const difficulties = [
@@ -529,6 +525,30 @@ const puzzleThemes = [
     icon: '🚀',
     imageUrl: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=400&h=400&fit=crop',
     bg: 'linear-gradient(135deg, #6366f1, #a855f7)'
+  },
+  {
+    name: 'Sông núi',
+    icon: '🏔️',
+    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop',
+    bg: 'linear-gradient(135deg, #4ade80, #16a34a)'
+  },
+  {
+    name: 'Biển',
+    icon: '🏖️',
+    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop',
+    bg: 'linear-gradient(135deg, #06b6d4, #0891b2)'
+  },
+  {
+    name: 'Thành phố',
+    icon: '🏙️',
+    imageUrl: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=400&fit=crop',
+    bg: 'linear-gradient(135deg, #64748b, #475569)'
+  },
+  {
+    name: 'Động vật',
+    icon: '🐾',
+    imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop',
+    bg: 'linear-gradient(135deg, #f97316, #ea580c)'
   }
 ];
 
@@ -556,76 +576,26 @@ function getPieceImage(imageUrl, row, col, gridSize) {
 // Question banks
 const questionBank = {
   math: [
-    { q: '12 + 8 = ?', answers: ['20', '18', '22', '19'], correct: 0 },
-    { q: '45 + 27 = ?', answers: ['72', '73', '71', '74'], correct: 0 },
-    { q: '9 × 3 = ?', answers: ['27', '24', '30', '21'], correct: 0 },
-    { q: '100 - 37 = ?', answers: ['63', '67', '73', '57'], correct: 0 },
-    { q: '56 ÷ 8 = ?', answers: ['7', '6', '8', '9'], correct: 0 },
-    { q: '15 × 4 = ?', answers: ['60', '55', '64', '50'], correct: 0 },
-    { q: '88 - 29 = ?', answers: ['59', '61', '57', '69'], correct: 0 },
-    { q: '7 × 8 = ?', answers: ['56', '54', '58', '48'], correct: 0 },
-    { q: '144 ÷ 12 = ?', answers: ['12', '14', '11', '13'], correct: 0 },
-    { q: '33 + 67 = ?', answers: ['100', '90', '110', '96'], correct: 0 },
-    { q: '5 × 5 = ?', answers: ['25', '20', '30', '15'], correct: 0 },
-    { q: '200 - 85 = ?', answers: ['115', '125', '105', '135'], correct: 0 },
-    { q: '36 ÷ 6 = ?', answers: ['6', '7', '5', '8'], correct: 0 },
-    { q: '19 + 24 = ?', answers: ['43', '42', '44', '41'], correct: 0 },
-    { q: '11 × 11 = ?', answers: ['121', '111', '131', '110'], correct: 0 },
-    { q: '75 - 48 = ?', answers: ['27', '23', '37', '28'], correct: 0 }
-  ],
-  vietnamese: [
-    { q: 'Chọn từ viết đúng:', answers: ['Xinh đẹp', 'Xinhh đẹp', 'Sinh đẹp', 'Xinh đẹpp'], correct: 0 },
-    { q: 'Từ đồng nghĩa với "vui"?', answers: ['Hạnh phúc', 'Buồn', 'Giận', 'Sợ'], correct: 0 },
-    { q: 'Chọn từ viết đúng:', answers: ['Trường học', 'Trừờng học', 'Chường học', 'Trương học'], correct: 0 },
-    { q: '"Nhanh" trái nghĩa với?', answers: ['Chậm', 'Khỏe', 'Yếu', 'Cao'], correct: 0 },
-    { q: 'Từ nào là danh từ?', answers: ['Ngôi nhà', 'Chạy', 'Đẹp', 'Nhanh'], correct: 0 },
-    { q: 'Chọn từ viết đúng:', answers: ['Giữ gìn', 'Dữ gìn', 'Giử gìn', 'Giữ dìn'], correct: 0 },
-    { q: '"Cao" trái nghĩa với?', answers: ['Thấp', 'Dài', 'Rộng', 'Hẹp'], correct: 0 },
-    { q: 'Từ nào là động từ?', answers: ['Nhảy', 'Bàn', 'Sách', 'Đỏ'], correct: 0 },
-    { q: 'Chọn từ viết đúng:', answers: ['Sáng tạo', 'Xáng tạo', 'Sáng tạu', 'Xáng tạu'], correct: 0 },
-    { q: '"Khỏe" đồng nghĩa với?', answers: ['Mạnh', 'Yếu', 'Gầy', 'Ốm'], correct: 0 },
-    { q: 'Chọn câu đúng:', answers: ['Em đi học', 'Em đi hoc', 'Em di học', 'Em đi họcc'], correct: 0 },
-    { q: 'Từ nào là tính từ?', answers: ['Xinh xắn', 'Chạy', 'Cây', 'Ăn'], correct: 0 },
-    { q: '"Nóng" trái nghĩa với?', answers: ['Lạnh', 'Ấm', 'Mát', 'Ướt'], correct: 0 },
-    { q: 'Chọn từ viết đúng:', answers: ['Quê hương', 'Qê hương', 'Quê hưng', 'Quê hướng'], correct: 0 },
-    { q: '"Đẹp" đồng nghĩa với?', answers: ['Xinh', 'Xấu', 'To', 'Nhỏ'], correct: 0 },
-    { q: 'Chọn từ viết đúng:', answers: ['Khuyến khích', 'Khuyến kích', 'Khuyến khik', 'Khuyến kịch'], correct: 0 }
-  ],
-  science: [
-    { q: 'Con nào sống dưới nước?', answers: ['🐟 Cá', '🐕 Chó', '🐈 Mèo', '🐓 Gà'], correct: 0 },
-    { q: 'Mặt trời là gì?', answers: ['Ngôi sao', 'Hành tinh', 'Mặt trăng', 'Sao chổi'], correct: 0 },
-    { q: 'Cây xanh cần gì để sống?', answers: ['Ánh sáng', 'Bóng tối', 'Đá', 'Sắt'], correct: 0 },
-    { q: 'Con nào biết bay?', answers: ['🦅 Đại bàng', '🐘 Voi', '🐍 Rắn', '🐢 Rùa'], correct: 0 },
-    { q: 'Nước đóng băng ở?', answers: ['0°C', '100°C', '50°C', '25°C'], correct: 0 },
-    { q: 'Con nào là động vật có vú?', answers: ['🐬 Cá heo', '🐊 Cá sấu', '🐸 Ếch', '🦎 Thằn lằn'], correct: 0 },
-    { q: 'Trái đất quay quanh?', answers: ['Mặt trời', 'Mặt trăng', 'Sao Hỏa', 'Sao Kim'], correct: 0 },
-    { q: 'Ô nhiễm không khí gây ra?', answers: ['Bệnh phổi', 'Mọc tóc', 'Cao hơn', 'Bơi giỏi'], correct: 0 },
-    { q: 'Hành tinh nào gần Mặt trời nhất?', answers: ['Sao Thủy', 'Sao Kim', 'Trái Đất', 'Sao Hỏa'], correct: 0 },
-    { q: 'Loài nào là côn trùng?', answers: ['🐝 Ong', '🐦 Chim', '🐟 Cá', '🐸 Ếch'], correct: 0 },
-    { q: 'Con người có bao nhiêu xương?', answers: ['206', '100', '300', '150'], correct: 0 },
-    { q: 'Cầu vồng có mấy màu?', answers: ['7 màu', '5 màu', '3 màu', '10 màu'], correct: 0 },
-    { q: 'Nước sôi ở nhiệt độ?', answers: ['100°C', '50°C', '0°C', '200°C'], correct: 0 },
-    { q: 'Loài nào sống ở sa mạc?', answers: ['🐪 Lạc đà', '🐧 Chim cánh cụt', '🐻‍❄️ Gấu Bắc Cực', '🐬 Cá heo'], correct: 0 },
-    { q: 'Oxy do đâu tạo ra?', answers: ['Cây xanh', 'Xe hơi', 'Nhà máy', 'Lửa'], correct: 0 },
-    { q: 'Hành tinh lớn nhất là?', answers: ['Sao Mộc', 'Sao Thổ', 'Trái Đất', 'Sao Hải Vương'], correct: 0 }
-  ],
-  english: [
-    { q: '"Apple" là gì?', answers: ['Quả táo', 'Quả cam', 'Quả chuối', 'Quả nho'], correct: 0 },
-    { q: '"Dog" nghĩa là?', answers: ['Con chó', 'Con mèo', 'Con gà', 'Con cá'], correct: 0 },
-    { q: '"Red" là màu gì?', answers: ['Đỏ', 'Xanh', 'Vàng', 'Trắng'], correct: 0 },
-    { q: '"Happy" nghĩa là?', answers: ['Vui', 'Buồn', 'Giận', 'Sợ'], correct: 0 },
-    { q: '"Sun" nghĩa là?', answers: ['Mặt trời', 'Mặt trăng', 'Ngôi sao', 'Mây'], correct: 0 },
-    { q: '"Book" là gì?', answers: ['Quyển sách', 'Cái bút', 'Cái bàn', 'Cái ghế'], correct: 0 },
-    { q: '"Big" trái nghĩa là?', answers: ['Small', 'Tall', 'Fast', 'Hot'], correct: 0 },
-    { q: '"Water" nghĩa là?', answers: ['Nước', 'Lửa', 'Đất', 'Gió'], correct: 0 },
-    { q: '"Cat" nghĩa là?', answers: ['Con mèo', 'Con chó', 'Con vịt', 'Con thỏ'], correct: 0 },
-    { q: '"School" là gì?', answers: ['Trường học', 'Bệnh viện', 'Chợ', 'Công viên'], correct: 0 },
-    { q: '"Blue" là màu gì?', answers: ['Xanh dương', 'Đỏ', 'Vàng', 'Tím'], correct: 0 },
-    { q: '"Fish" nghĩa là?', answers: ['Con cá', 'Con chim', 'Con ong', 'Con kiến'], correct: 0 },
-    { q: '"Mother" nghĩa là?', answers: ['Mẹ', 'Bố', 'Chị', 'Em'], correct: 0 },
-    { q: '"One" là số mấy?', answers: ['Một', 'Hai', 'Ba', 'Bốn'], correct: 0 },
-    { q: '"Rain" nghĩa là?', answers: ['Mưa', 'Nắng', 'Tuyết', 'Sấm'], correct: 0 },
-    { q: '"Tree" nghĩa là?', answers: ['Cây', 'Hoa', 'Lá', 'Quả'], correct: 0 }
+    { q: '1/3 + 1/3 = ?', answers: ['2/3', '1/3', '1', '3/3'], correct: 0 },
+    { q: '2/5 + 1/5 = ?', answers: ['3/5', '2/5', '1/5', '4/5'], correct: 0 },
+    { q: '3/4 + 1/4 = ?', answers: ['1', '3/4', '1/4', '4/4'], correct: 0 },
+    { q: '1/6 + 2/6 = ?', answers: ['1/2', '1/6', '3/6', '4/6'], correct: 0 },
+    { q: '3/4 - 1/4 = ?', answers: ['1/2', '2/4', '1/4', '4/4'], correct: 0 },
+    { q: '4/5 - 1/5 = ?', answers: ['3/5', '4/5', '1/5', '5/5'], correct: 0 },
+    { q: '5/6 - 2/6 = ?', answers: ['1/2', '3/6', '2/6', '6/6'], correct: 0 },
+    { q: '3/7 - 1/7 = ?', answers: ['2/7', '3/7', '1/7', '4/7'], correct: 0 },
+    { q: '1/2 × 1/2 = ?', answers: ['1/4', '1/2', '1', '2/2'], correct: 0 },
+    { q: '2/3 × 1/2 = ?', answers: ['1/3', '2/3', '1/2', '2/6'], correct: 0 },
+    { q: '3/4 × 2/3 = ?', answers: ['1/2', '3/4', '2/3', '6/12'], correct: 0 },
+    { q: '1/3 × 1/4 = ?', answers: ['1/12', '1/3', '1/4', '1/7'], correct: 0 },
+    { q: '1/2 ÷ 1/2 = ?', answers: ['1', '1/2', '2', '1/4'], correct: 0 },
+    { q: '3/4 ÷ 1/2 = ?', answers: ['3/2', '3/4', '1/2', '6/4'], correct: 0 },
+    { q: '2/3 ÷ 1/3 = ?', answers: ['2', '2/3', '1/3', '3/3'], correct: 0 },
+    { q: '4/5 ÷ 2/5 = ?', answers: ['2', '4/5', '2/5', '5/5'], correct: 0 },
+    { q: 'Phân số nào bằng 1/2?', answers: ['2/4', '3/4', '1/3', '2/3'], correct: 0 },
+    { q: '1/2 và 1/3, phân số nào lớn hơn?', answers: ['1/2', '1/3', 'Bằng nhau', 'Không biết'], correct: 0 },
+    { q: '3/4 và 2/3, phân số nào lớn hơn?', answers: ['3/4', '2/3', 'Bằng nhau', 'Không biết'], correct: 0 },
+    { q: '2/5 và 1/3, phân số nào lớn hơn?', answers: ['2/5', '1/3', 'Bằng nhau', 'Không biết'], correct: 0 }
   ]
 };
 
